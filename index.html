@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Adarsh Police | Healthcare Data Analyst</title>
+<style>
+  :root { --bg:#0d1117;--surface:#161b22;--surface2:#21262d;--accent:#1f6feb;--accent2:#58a6ff;--green:#3fb950;--text:#c9d1d9;--text-dim:#8b949e;--border:#30363d;--radius:10px; }
+  * { box-sizing:border-box;margin:0;padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6; }
+  nav { position:fixed;top:0;width:100%;background:rgba(13,17,23,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:60px; }
+  nav .logo { font-weight:700;font-size:1.1rem;color:var(--accent2);letter-spacing:0.5px; }
+  nav ul { display:flex;gap:28px;list-style:none; }
+  nav ul a { text-decoration:none;color:var(--text-dim);font-size:0.9rem;transition:color 0.2s; }
+  nav ul a:hover { color:var(--accent2); }
+  #hero { min-height:100vh;display:flex;align-items:center;padding:80px 8% 60px;background:radial-gradient(ellipse at 70% 40%,rgba(31,111,235,0.12) 0%,transparent 60%); }
+  .hero-inner { max-width:700px; }
+  .hero-tag { display:inline-block;background:rgba(31,111,235,0.15);border:1px solid rgba(88,166,255,0.3);color:var(--accent2);font-size:0.8rem;padding:4px 14px;border-radius:20px;margin-bottom:20px;letter-spacing:0.8px;text-transform:uppercase; }
+  h1 { font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:16px; }
+  h1 span { color:var(--accent2); }
+  .hero-sub { font-size:1.05rem;color:var(--text-dim);max-width:560px;margin-bottom:32px; }
+  .hero-btns { display:flex;gap:14px;flex-wrap:wrap; }
+  .btn { padding:11px 26px;border-radius:8px;font-size:0.92rem;font-weight:600;text-decoration:none;cursor:pointer;transition:all 0.2s;border:none; }
+  .btn-primary { background:var(--accent);color:#fff; }
+  .btn-outline { background:transparent;color:var(--accent2);border:1px solid var(--accent); }
+  .status-bar { display:flex;gap:24px;flex-wrap:wrap;margin-top:48px;padding-top:32px;border-top:1px solid var(--border); }
+  .stat-num { font-size:1.7rem;font-weight:800;color:#fff; }
+  .stat-label { font-size:0.78rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.6px; }
+  section { padding:80px 8%; }
+  .section-label { font-size:0.78rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent2);font-weight:600;margin-bottom:8px; }
+  h2 { font-size:1.9rem;font-weight:800;color:#fff;margin-bottom:40px; }
+  h2 em { color:var(--accent2);font-style:normal; }
+  #stack { background:var(--surface); }
+  .stack-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px; }
+  .stack-card { background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:18px;transition:border-color 0.2s,transform 0.2s; }
+  .stack-card:hover { border-color:var(--accent);transform:translateY(-2px); }
+  .stack-cat { font-size:0.72rem;text-transform:uppercase;letter-spacing:0.8px;color:var(--accent2);font-weight:600;margin-bottom:10px; }
+  .stack-tags { display:flex;flex-wrap:wrap;gap:6px; }
+  .tag { background:var(--surface2);color:var(--text-dim);font-size:0.75rem;padding:3px 10px;border-radius:4px;border:1px solid var(--border); }
+  .tag.highlight { background:rgba(31,111,235,0.15);color:var(--accent2);border-color:rgba(88,166,255,0.3); }
+  .projects-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px; }
+  .project-card { background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:14px;transition:border-color 0.2s,transform 0.2s; }
+  .project-card:hover { border-color:var(--accent);transform:translateY(-3px); }
+  .project-header { display:flex;justify-content:space-between;align-items:flex-start; }
+  .project-icon { font-size:1.6rem; }
+  .project-links { display:flex;gap:8px; }
+  .project-links a { color:var(--text-dim);text-decoration:none;font-size:0.8rem;padding:4px 10px;border:1px solid var(--border);border-radius:6px;transition:all 0.2s; }
+  .project-card h3 { font-size:1.05rem;color:#fff;font-weight:700; }
+  .project-card p { font-size:0.88rem;color:var(--text-dim);line-height:1.6; }
+  .project-tech { display:flex;flex-wrap:wrap;gap:6px;margin-top:auto; }
+  .badge { font-size:0.72rem;padding:3px 10px;border-radius:4px;font-weight:500; }
+  .badge-blue { background:rgba(31,111,235,0.18);color:var(--accent2); }
+  .badge-green { background:rgba(63,185,80,0.18);color:var(--green); }
+  .badge-purple { background:rgba(163,113,247,0.18);color:#a371f7; }
+  .badge-orange { background:rgba(255,166,77,0.18);color:#ffa64d; }
+  #experience { background:var(--surface); }
+  .timeline { display:flex;flex-direction:column;gap:0; }
+  .timeline-item { display:grid;grid-template-columns:160px 1px 1fr;gap:0 24px;padding-bottom:40px; }
+  .tl-date span { font-size:0.8rem;color:var(--text-dim); }
+  .tl-line { background:var(--border);position:relative; }
+  .tl-dot { position:absolute;width:10px;height:10px;background:var(--accent);border-radius:50%;top:6px;left:-4.5px; }
+  .tl-content h3 { color:#fff;font-size:1rem;font-weight:700;margin-bottom:2px; }
+  .tl-content .company { color:var(--accent2);font-size:0.88rem;margin-bottom:8px; }
+  .tl-content ul { padding-left:18px; }
+  .tl-content ul li { font-size:0.85rem;color:var(--text-dim);margin-bottom:6px;line-height:1.55; }
+  .cert-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px; }
+  .cert-card { background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;gap:14px;align-items:flex-start;transition:border-color 0.2s; }
+  .cert-icon { font-size:1.8rem;flex-shrink:0; }
+  .cert-name { font-size:0.9rem;color:#fff;font-weight:600;margin-bottom:4px; }
+  .cert-issuer { font-size:0.78rem;color:var(--text-dim); }
+  .cert-status { display:inline-block;font-size:0.68rem;padding:2px 8px;border-radius:4px;margin-top:6px;font-weight:600; }
+  .cert-earned { background:rgba(63,185,80,0.18);color:var(--green); }
+  .cert-in-progress { background:rgba(255,166,77,0.18);color:#ffa64d; }
+  #contact { text-align:center;background:radial-gradient(ellipse at center,rgba(31,111,235,0.1) 0%,transparent 65%); }
+  #contact p { color:var(--text-dim);max-width:480px;margin:0 auto 32px; }
+  .contact-links { display:flex;gap:16px;justify-content:center;flex-wrap:wrap; }
+  .contact-link { display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text-dim);padding:12px 24px;border:1px solid var(--border);border-radius:var(--radius);font-size:0.9rem;transition:all 0.2s; }
+  .contact-link:hover { border-color:var(--accent2);color:var(--accent2); }
+  footer { text-align:center;padding:24px 8%;border-top:1px solid var(--border);color:var(--text-dim);font-size:0.82rem; }
+  .otw { display:inline-flex;align-items:center;gap:6px;background:rgba(63,185,80,0.12);border:1px solid rgba(63,185,80,0.35);color:var(--green);font-size:0.8rem;padding:5px 14px;border-radius:20px;margin-bottom:20px; }
+  .otw-dot { width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;}50%{opacity:0.4;} }
+  @media(max-width:700px){ nav ul{gap:16px;} .timeline-item{grid-template-columns:1fr;} .tl-line{display:none;} }
+</style>
+</head>
+<body>
+<nav><span class="logo">AP.</span><ul><li><a href="#stack">Stack</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#certifications">Certs</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<section id="hero"><div class="hero-inner">
+  <div class="otw"><span class="otw-dot"></span> Open to Work</div>
+  <div class="hero-tag">Healthcare Data Analyst - California</div>
+  <h1>Turning clinical data<br/>into <span>decisions that matter</span></h1>
+  <p class="hero-sub">4+ years building ETL pipelines, predictive models, and analytics dashboards for healthcare claims and operational data using Snowflake, Python, Power BI, and AWS.</p>
+  <div class="hero-btns"><a href="#projects" class="btn btn-primary">View Projects</a><a href="Adarsh_Police_Resume.pdf" class="btn btn-outline" download>Download Resume</a></div>
+  <div class="status-bar">
+    <div class="stat"><div class="stat-num">120M+</div><div class="stat-label">Records Processed</div></div>
+    <div class="stat"><div class="stat-num">4+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Portfolio Projects</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Certs In Progress</div></div>
+  </div>
+</div></section>
+<section id="stack"><div class="section-label">Technical Arsenal</div><h2>The <em>tools</em> I work with</h2>
+<div class="stack-grid">
+  <div class="stack-card"><div class="stack-cat">Cloud Data Warehousing</div><div class="stack-tags"><span class="tag highlight">Snowflake</span><span class="tag highlight">Amazon Redshift</span><span class="tag">AWS Athena</span><span class="tag">MySQL</span></div></div>
+  <div class="stack-card"><div class="stack-cat">Programming</div><div class="stack-tags"><span class="tag highlight">Python</span><span class="tag highlight">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">SQL</span></div></div>
+  <div class="stack-card"><div class="stack-cat">Visualization</div><div class="stack-tags"><span class="tag highlight">Power BI</span><span class="tag highlight">Tableau</span><span class="tag">AWS QuickSight</span><span class="tag">DAX</span></div></div>
+  <div class="stack-card"><div class="stack-cat">Cloud and Pipelines</div><div class="stack-tags"><span class="tag highlight">AWS S3</span><span class="tag highlight">AWS Lambda</span><span class="tag">ETL Design</span><span class="tag">REST APIs</span><span class="tag">dbt</span></div></div>
+  <div class="stack-card"><div class="stack-cat">Healthcare Domain</div><div class="stack-tags"><span class="tag highlight">Claims Analytics</span><span class="tag highlight">ICD-10 / CPT</span><span class="tag">HIPAA Compliance</span><span class="tag">PHI Governance</span></div></div>
+  <div class="stack-card"><div class="stack-cat">ML and Modeling</div><div class="stack-tags"><span class="tag">Logistic Regression</span><span class="tag">Random Forest</span><span class="tag">Star Schema</span><span class="tag">Forecasting</span></div></div>
+</div></section>
+<section id="projects"><div class="section-label">Portfolio</div><h2>Projects built with <em>real data</em></h2>
+<div class="projects-grid">
+  <div class="project-card"><div class="project-header"><span class="project-icon">H</span><div class="project-links"><a href="https://github.com/adarshp2000/cms-readmission-analysis" target="_blank">GitHub</a></div></div><h3>Medicare Readmission Risk Analysis</h3><p>End-to-end analysis of CMS public Medicare claims data to identify 30-day readmission risk factors across 500K+ patient records. Logistic Regression and Random Forest classifier with full EDA, feature engineering, and model evaluation notebook.</p><div class="project-tech"><span class="badge badge-blue">Python</span><span class="badge badge-blue">Pandas</span><span class="badge badge-green">Scikit-learn</span><span class="badge badge-purple">CMS Public Data</span><span class="badge badge-orange">Jupyter</span></div></div>
+  <div class="project-card"><div class="project-header"><span class="project-icon">D</span><div class="project-links"><a href="https://github.com/adarshp2000/healthcare-kpi-dashboard" target="_blank">GitHub</a></div></div><h3>Healthcare Claims KPI Dashboard</h3><p>Power BI dashboard tracking claims denial rate, reimbursement turnaround, and utilization KPIs using CMS hospital cost report data. Star schema data model with fact tables for claims and encounters. Tableau Public version included.</p><div class="project-tech"><span class="badge badge-blue">Power BI</span><span class="badge badge-blue">Tableau Public</span><span class="badge badge-green">SQL</span><span class="badge badge-purple">Star Schema</span><span class="badge badge-orange">DAX</span></div></div>
+  <div class="project-card"><div class="project-header"><span class="project-icon">E</span><div class="project-links"><a href="https://github.com/adarshp2000/claims-etl-pipeline" target="_blank">GitHub</a></div></div><h3>Claims Data ETL Pipeline</h3><p>Python ETL pipeline ingesting CMS HCUP claims data into Snowflake free tier. Incremental loading, PHI masking, anomaly detection, and data validation. dbt models for transformation layer with documented data lineage.</p><div class="project-tech"><span class="badge badge-blue">Python</span><span class="badge badge-green">Snowflake</span><span class="badge badge-green">dbt</span><span class="badge badge-purple">HIPAA Patterns</span><span class="badge badge-orange">AWS S3</span></div></div>
+</div></section>
+<section id="experience"><div class="section-label">Work History</div><h2><em>Where</em> I have worked</h2>
+<div class="timeline">
+  <div class="timeline-item"><div class="tl-date"><span>Jul 2024 - Present</span></div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-content"><h3>Healthcare Data Analyst</h3><div class="company">Johnson and Johnson - California</div><ul><li>Designed star schema data models in Snowflake and Redshift across 120M+ healthcare claims records.</li><li>Built incremental ETL pipelines with Python, Pandas, and AWS Lambda integrating EHR, claims, and financial systems.</li><li>Developed Power BI and AWS QuickSight dashboards for clinical and operational KPIs.</li><li>Built readmission risk models (Logistic Regression, Random Forest) evaluated on Precision, Recall, and RMSE.</li></ul></div></div>
+  <div class="timeline-item"><div class="tl-date"><span>Jan 2020 - Jul 2022</span></div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-content"><h3>Data Analyst</h3><div class="company">Orion Technolab - India</div><ul><li>Built SQL reporting frameworks for telecom and healthcare clients processing 8-12M records monthly.</li><li>Designed Tableau dashboards for customer behavior analytics and claims KPI tracking.</li><li>Integrated REST API pipelines with MySQL and AWS S3; automated reporting via VBA macros.</li></ul></div></div>
+</div></section>
+<section id="certifications"><div class="section-label">Credentials</div><h2>Certifications and <em>Learning</em></h2>
+<div class="cert-grid">
+  <div class="cert-card"><div class="cert-icon">*</div><div><div class="cert-name">SnowPro Core</div><div class="cert-issuer">Snowflake</div><span class="cert-status cert-in-progress">In Progress</span></div></div>
+  <div class="cert-card"><div class="cert-icon">D</div><div><div class="cert-name">PL-300 Power BI Data Analyst</div><div class="cert-issuer">Microsoft</div><span class="cert-status cert-in-progress">In Progress</span></div></div>
+  <div class="cert-card"><div class="cert-icon">C</div><div><div class="cert-name">AWS Cloud Practitioner</div><div class="cert-issuer">Amazon Web Services</div><span class="cert-status cert-in-progress">In Progress</span></div></div>
+  <div class="cert-card"><div class="cert-icon">T</div><div><div class="cert-name">dbt Fundamentals</div><div class="cert-issuer">dbt Labs</div><span class="cert-status cert-in-progress">In Progress</span></div></div>
+  <div class="cert-card"><div class="cert-icon">G</div><div><div class="cert-name">MS - Data Analytics and ML</div><div class="cert-issuer">Clark University 2024</div><span class="cert-status cert-earned">Earned</span></div></div>
+</div></section>
+<section id="contact"><div class="section-label">Get In Touch</div><h2>Let us <em>connect</em></h2>
+<p>Open to full-time healthcare data analyst roles in California and remote.</p>
+<div class="contact-links">
+  <a href="mailto:your.email@gmail.com" class="contact-link">Email: your.email@gmail.com</a>
+  <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-link">LinkedIn</a>
+  <a href="https://github.com/adarshp2000" target="_blank" class="contact-link">GitHub</a>
+</div></section>
+<footer>Built by Adarsh Police - Hosted on GitHub Pages - 2026</footer>
+</body>
+</html>
